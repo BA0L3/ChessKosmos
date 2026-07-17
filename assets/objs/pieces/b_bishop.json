@@ -1,0 +1,24 @@
+{
+    "piece_id": "b_bishop",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "b_bishop"
+        ],
+        "m": [
+            "b_bishop"
+        ],
+        "k": [
+            "b_bishop"
+        ],
+        "m&k": [
+            "b_bishop"
+        ]
+    },
+    "mvm": "b_bishop_movement"
+}

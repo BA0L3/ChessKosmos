@@ -1,0 +1,176 @@
+{
+    "id": "w_pawn_movement",
+    "display_name": "Pawn",
+    "team_control": [
+        1
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 1,
+    "hp": 1,
+    "move_rules": [
+        {
+            "name": "w_pawn_forward",
+            "type": "step",
+            "vectors": [
+                {
+                    "dx": 0,
+                    "dy": 1
+                }
+            ],
+            "target_filter": "empty",
+            "description": "Tiến 1 ô thẳng"
+        },
+        {
+            "name": "w_pawn_double_start",
+            "type": "step",
+            "vectors": [
+                {
+                    "dx": 0,
+                    "dy": 2
+                }
+            ],
+            "target_filter": "empty",
+            "conditions": [
+                {
+                    "tm": [
+                        0
+                    ]
+                },
+                {
+                    "p": [
+                        0,
+                        1
+                    ],
+                    "t": [
+                        0
+                    ]
+                }
+            ],
+            "description": "Tiến 2 ô khi chưa di chuyển"
+        },
+        {
+            "name": "w_pawn_capture_right",
+            "type": "step&kill",
+            "vectors": [
+                {
+                    "move": {
+                        "dx": 1,
+                        "dy": 1
+                    },
+                    "kill": {
+                        "dx": 1,
+                        "dy": 1
+                    }
+                }
+            ],
+            "target_filter": "enemy",
+            "description": "Ăn chéo phải"
+        },
+        {
+            "name": "w_pawn_capture_left",
+            "type": "step&kill",
+            "vectors": [
+                {
+                    "move": {
+                        "dx": -1,
+                        "dy": 1
+                    },
+                    "kill": {
+                        "dx": -1,
+                        "dy": 1
+                    }
+                }
+            ],
+            "target_filter": "enemy",
+            "description": "Ăn chéo trái"
+        },
+        {
+            "name": "w_pawn_en_passant_right",
+            "type": "step&kill",
+            "vectors": [
+                {
+                    "move": {
+                        "dx": 1,
+                        "dy": 1
+                    },
+                    "kill": {
+                        "dx": 1,
+                        "dy": 0
+                    }
+                }
+            ],
+            "target_filter": "empty",
+            "conditions": [
+                {
+                    "p": [
+                        1,
+                        0
+                    ],
+                    "t": [
+                        1,
+                        2,
+                        3,
+                        4
+                    ],
+                    "enemy": {
+                        "id": "pawn",
+                        "tm": [
+                            1
+                        ]
+                    }
+                }
+            ],
+            "description": "En passant phải"
+        },
+        {
+            "name": "w_pawn_en_passant_left",
+            "type": "step&kill",
+            "vectors": [
+                {
+                    "move": {
+                        "dx": -1,
+                        "dy": 1
+                    },
+                    "kill": {
+                        "dx": -1,
+                        "dy": 0
+                    }
+                }
+            ],
+            "target_filter": "empty",
+            "conditions": [
+                {
+                    "p": [
+                        -1,
+                        0
+                    ],
+                    "t": [
+                        1,
+                        2,
+                        3,
+                        4
+                    ],
+                    "enemy": {
+                        "id": "pawn",
+                        "tm": [
+                            1
+                        ]
+                    }
+                }
+            ],
+            "description": "En passant trái"
+        }
+    ],
+    "events": [],
+    "promote_to": [
+        "w_rook",
+        "w_knight",
+        "w_bishop",
+        "w_queen"
+    ],
+    "promote_condition": "edge",
+    "tags": [
+        "pawn"
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "piece_id": "w_queen",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "w_queen"
+        ],
+        "m": [
+            "w_queen"
+        ],
+        "k": [
+            "w_queen"
+        ],
+        "m&k": [
+            "w_queen"
+        ]
+    },
+    "mvm": "w_queen_movement"
+}

@@ -1,0 +1,24 @@
+{
+    "piece_id": "b_rook",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "b_rook"
+        ],
+        "m": [
+            "b_rook"
+        ],
+        "k": [
+            "b_rook"
+        ],
+        "m&k": [
+            "b_rook"
+        ]
+    },
+    "mvm": "b_rook_movement"
+}

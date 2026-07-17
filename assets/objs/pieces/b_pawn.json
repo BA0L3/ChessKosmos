@@ -1,0 +1,25 @@
+{
+    "piece_id": "b_pawn",
+    "m_s": [
+        "move_or_kill.mp3",
+        "move_or_kill2.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "b_pawn"
+        ],
+        "m": [
+            "b_pawn"
+        ],
+        "k": [
+            "b_pawn"
+        ],
+        "m&k": [
+            "b_pawn"
+        ]
+    },
+    "mvm": "b_pawn_movement"
+}

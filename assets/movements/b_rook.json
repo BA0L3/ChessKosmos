@@ -1,0 +1,42 @@
+{
+    "id": "b_rook_movement",
+    "display_name": "Rook",
+    "team_control": [
+        2
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 1,
+    "hp": 1,
+    "move_rules": [
+        {
+            "name": "b_rook_slide",
+            "type": "ray",
+            "vectors": [
+                {
+                    "dx": 1,
+                    "dy": 0
+                },
+                {
+                    "dx": -1,
+                    "dy": 0
+                },
+                {
+                    "dx": 0,
+                    "dy": 1
+                },
+                {
+                    "dx": 0,
+                    "dy": -1
+                }
+            ],
+            "target_filter": "empty_or_enemy",
+            "description": "Trượt ngang/dọc"
+        }
+    ],
+    "events": [],
+    "value": 5,
+    "tags": [
+        "major"
+    ]
+}

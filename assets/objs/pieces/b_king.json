@@ -1,0 +1,24 @@
+{
+    "piece_id": "b_king",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "b_king"
+        ],
+        "m": [
+            "b_king"
+        ],
+        "k": [
+            "b_king"
+        ],
+        "m&k": [
+            "b_king"
+        ]
+    },
+    "mvm": "b_king_movement"
+}

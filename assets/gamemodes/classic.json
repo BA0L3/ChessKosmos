@@ -1,0 +1,17 @@
+{
+    "id": "classic",
+    "display_name": "Classic Chess",
+    "win_condition": "checkmate",
+    "turn_rule": "alternating",
+    "players": 2,
+    "friendly_fire": false,
+    "teamkillable": false,
+    "respawn": false,
+    "fog_of_war": false,
+    "map": {
+        "type": "normal"
+    },
+    "pawn_upgrade": true,
+    "check_rule": true,
+    "description": "Cờ vua cổ điển 1v1"
+}

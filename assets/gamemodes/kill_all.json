@@ -1,0 +1,17 @@
+{
+    "id": "kill_all",
+    "display_name": "Kill All",
+    "win_condition": "kill_all",
+    "turn_rule": "alternating",
+    "players": 2,
+    "friendly_fire": false,
+    "teamkillable": false,
+    "respawn": false,
+    "fog_of_war": false,
+    "map": {
+        "type": "normal"
+    },
+    "pawn_upgrade": false,
+    "check_rule": false,
+    "description": "Tiêu diệt toàn bộ quân địch để thắng"
+}

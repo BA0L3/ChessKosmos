@@ -1,0 +1,115 @@
+{
+    "id": "w_wizard_movement",
+    "display_name": "Wizard",
+    "team_control": [
+        1
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 2,
+    "hp": 2,
+    "move_rules": [
+        {
+            "name": "wizard_jump",
+            "type": "jump",
+            "vectors": [
+                {
+                    "dx": 1,
+                    "dy": 3
+                },
+                {
+                    "dx": -1,
+                    "dy": 3
+                },
+                {
+                    "dx": 3,
+                    "dy": 1
+                },
+                {
+                    "dx": -3,
+                    "dy": 1
+                },
+                {
+                    "dx": 1,
+                    "dy": -3
+                },
+                {
+                    "dx": -1,
+                    "dy": -3
+                },
+                {
+                    "dx": 3,
+                    "dy": -1
+                },
+                {
+                    "dx": -3,
+                    "dy": -1
+                }
+            ],
+            "target_filter": "empty_or_enemy",
+            "description": "Nhảy dài kiểu mã nâng cấp"
+        },
+        {
+            "name": "wizard_spell",
+            "type": "ray&kill",
+            "vectors": [
+                {
+                    "dx": 1,
+                    "dy": 0
+                },
+                {
+                    "dx": -1,
+                    "dy": 0
+                },
+                {
+                    "dx": 0,
+                    "dy": 1
+                },
+                {
+                    "dx": 0,
+                    "dy": -1
+                }
+            ],
+            "target_filter": "enemy",
+            "max_range": 3,
+            "kills_without_moving": true,
+            "description": "Phép thuật từ xa"
+        }
+    ],
+    "events": [
+        {
+            "name": "vampiric_drain",
+            "trigger": "on_kill",
+            "effects": [
+                {
+                    "type": "heal",
+                    "target": "self",
+                    "value": 1
+                }
+            ],
+            "description": "Hút máu khi giết địch"
+        },
+        {
+            "name": "rage_mode",
+            "trigger": "on_move",
+            "effects": [
+                {
+                    "type": "buff_move",
+                    "target": "self",
+                    "value": 1
+                }
+            ],
+            "conditions": [
+                {
+                    "hp_below": 2
+                }
+            ],
+            "description": "Tức giận khi yếu"
+        }
+    ],
+    "value": 7,
+    "tags": [
+        "special",
+        "magic"
+    ]
+}

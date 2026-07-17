@@ -1,0 +1,42 @@
+{
+    "id": "b_bishop_movement",
+    "display_name": "Bishop",
+    "team_control": [
+        2
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 1,
+    "hp": 1,
+    "move_rules": [
+        {
+            "name": "b_bishop_diag",
+            "type": "ray",
+            "vectors": [
+                {
+                    "dx": 1,
+                    "dy": 1
+                },
+                {
+                    "dx": 1,
+                    "dy": -1
+                },
+                {
+                    "dx": -1,
+                    "dy": 1
+                },
+                {
+                    "dx": -1,
+                    "dy": -1
+                }
+            ],
+            "target_filter": "empty_or_enemy",
+            "description": "Trượt chéo"
+        }
+    ],
+    "events": [],
+    "value": 3,
+    "tags": [
+        "minor"
+    ]
+}

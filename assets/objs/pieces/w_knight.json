@@ -1,0 +1,24 @@
+{
+    "piece_id": "w_knight",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "w_knight"
+        ],
+        "m": [
+            "w_knight"
+        ],
+        "k": [
+            "w_knight"
+        ],
+        "m&k": [
+            "w_knight"
+        ]
+    },
+    "mvm": "w_knight_movement"
+}

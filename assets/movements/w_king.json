@@ -1,0 +1,57 @@
+{
+    "id": "w_king_movement",
+    "display_name": "King",
+    "team_control": [
+        1
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 1,
+    "hp": 1,
+    "move_rules": [
+        {
+            "name": "w_king_step",
+            "type": "step",
+            "vectors": [
+                {
+                    "dx": -1,
+                    "dy": -1
+                },
+                {
+                    "dx": -1,
+                    "dy": 0
+                },
+                {
+                    "dx": -1,
+                    "dy": 1
+                },
+                {
+                    "dx": 0,
+                    "dy": -1
+                },
+                {
+                    "dx": 0,
+                    "dy": 1
+                },
+                {
+                    "dx": 1,
+                    "dy": -1
+                },
+                {
+                    "dx": 1,
+                    "dy": 0
+                },
+                {
+                    "dx": 1,
+                    "dy": 1
+                }
+            ],
+            "target_filter": "empty_or_enemy",
+            "description": "Bước 1 ô mọi hướng"
+        }
+    ],
+    "events": [],
+    "tags": [
+        "royal"
+    ]
+}

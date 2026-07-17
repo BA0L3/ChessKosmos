@@ -1,0 +1,24 @@
+{
+    "piece_id": "w_wizard",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "magic_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "w_wizard"
+        ],
+        "m": [
+            "w_wizard"
+        ],
+        "k": [
+            "w_wizard"
+        ],
+        "m&k": [
+            "w_wizard"
+        ]
+    },
+    "mvm": "w_wizard_movement"
+}

@@ -1,0 +1,24 @@
+{
+    "piece_id": "b_knight",
+    "m_s": [
+        "move_or_kill.mp3"
+    ],
+    "k_s": [
+        "move_or_kill.mp3"
+    ],
+    "texture": {
+        "n": [
+            "b_knight"
+        ],
+        "m": [
+            "b_knight"
+        ],
+        "k": [
+            "b_knight"
+        ],
+        "m&k": [
+            "b_knight"
+        ]
+    },
+    "mvm": "b_knight_movement"
+}

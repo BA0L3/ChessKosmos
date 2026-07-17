@@ -1,0 +1,58 @@
+{
+    "id": "b_knight_movement",
+    "display_name": "Knight",
+    "team_control": [
+        2
+    ],
+    "controlable": true,
+    "max_moves_per_turn": 1,
+    "max_kills_per_turn": 1,
+    "hp": 1,
+    "move_rules": [
+        {
+            "name": "b_knight_jump",
+            "type": "jump",
+            "vectors": [
+                {
+                    "dx": -1,
+                    "dy": 2
+                },
+                {
+                    "dx": 1,
+                    "dy": 2
+                },
+                {
+                    "dx": 2,
+                    "dy": 1
+                },
+                {
+                    "dx": 2,
+                    "dy": -1
+                },
+                {
+                    "dx": 1,
+                    "dy": -2
+                },
+                {
+                    "dx": -1,
+                    "dy": -2
+                },
+                {
+                    "dx": -2,
+                    "dy": -1
+                },
+                {
+                    "dx": -2,
+                    "dy": 1
+                }
+            ],
+            "target_filter": "empty_or_enemy",
+            "description": "Nhảy hình chữ L"
+        }
+    ],
+    "events": [],
+    "value": 3,
+    "tags": [
+        "minor"
+    ]
+}
