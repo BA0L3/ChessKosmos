@@ -9,9 +9,6 @@ import random
 import time
 import chess_sound
 
-# ===========
-#   Utility
-# ===========
 
 def board_to_world(col, row):
     """ turn col and row into world x and y"""
@@ -29,10 +26,6 @@ def world_to_board(x, y):
     row = int(round(3.5 - y / CELL_SIZE))
     return col, row
 
-# ===============
-#   class Piece
-# ===============
-
 class Piece:
     def __init__(self, board, ID, team, col, row, team_pov):
         self.is_piece_selection_dot = False
@@ -47,10 +40,10 @@ class Piece:
         self.x, self.y = board_to_world(self.col, self.row)  #world-space positions
         if not (self.ID, self.team) == (0, 0):
             self.pov = team_pov 
-            self.visible = True  # show or hide
-            self.move_loader = False  # whose move is loading
+            self.visible = True         #show or hide
+            self.move_loader = False#whose move is loading
             self.width, self.height = 0, 0  # img size
-        # --- dot UI / special (-1) ---
+        #dot UI / special (-1)
         if (self.team == -1):
             self.target = None
             self.main_obj = None
@@ -61,9 +54,8 @@ class Piece:
             else:
                 self.original_image = None
                 self.width, self.height = 0, 0
-        # --- real chess pieces (1..4) ---
         if self.team in (1, 2, 3, 4):
-            self.moved = 0  # số lần đã di chuyển
+            self.moved = 0 
             image_path = chess_pieces.get_path(self.ID, self.team)
             if image_path is not None:
                 self.original_image = pygame.image.load(image_path).convert_alpha()
@@ -71,12 +63,12 @@ class Piece:
             else:
                 self.original_image = None
                 self.width, self.height = 0, 0
-                self.s_vector = (0, 0)  # vector of last move
+                self.s_vector = (0, 0)  #lastmove (vector )
             if ID == 6:
                 self.board.add_king(self)
 
     def add_target(self, piece):
-        # dot -1 type 3 (killable place)
+        #dot -1 type 3 (killable place)
         if self.team == -1 and self.ID == 3:
             self.target = piece
 
@@ -94,7 +86,7 @@ class Piece:
                 moves = chess_pieces.get_fixed_move(
                     self.ID, self.team, self.col, self.row, self.board.team_pov, self.board, self.moved
                 )
-                moves += self.board.get_castling_moves(self)  # gọi method của board
+                moves += self.board.get_castling_moves(self) #i ve not done this yet
                 return moves
             return chess_pieces.get_fixed_move(
                 self.ID, self.team, self.col, self.row, self.board.team_pov, self.board, self.moved
@@ -140,19 +132,17 @@ class Piece:
                 self.board.load_new_move(moves, self)
                 return
 
-            # dot UI
+            #dot UI
             if self.team == -1:
                 if self.ID == 13:
-                    # dot upgrade
+                    #dot upgrade
                     if self.is_piece_selection_dot:
                         self.board.apply_upgrade(self.upgradeable_ID)
                     else:
                         if self.main_obj is not None:
-                            # KHÔNG gọi clear_moves trước khi mở upgrade interface
                             self.board.open_upgrade_interface(self.main_obj, [2, 3, 4, 5])
-                    return  # <--- return ngay, không cho clear_moves phía dưới chạy
+                    return
 
-                # các dot khác (move, kill, castling)
                 if self.main_obj is not None and self.main_obj.team == self.board.check_turn():
                     if self.ID in (2, 3):
                         if self.target is not None:
@@ -169,48 +159,42 @@ class Piece:
 
 
 
-# ====================
-#   Class ChessBoard
-# ====================
-
 class ChessBoard:
     def __init__(self, game_data, team_pov):
-        self.killed = []  # killed pieces
+        self.killed = []
         self.team_pov = team_pov
-        self.turn = self.team_pov  # start team
-        self.matrix = game_data.get('main_map')  # matrix
-        self.map = game_data.get('map', 'normal') if not self.matrix else None  # map by name
-        self.upgrade_rule = game_data.get('pawn_upgrade', True)  # pawn rule
-        self.more_pieces = game_data.get('more_pieces', False)  # add more special pieces
-        self.random_map = game_data.get('random_map', False) if not (self.map or self.matrix) else False  # random map
-        self.random_pieces = game_data.get('random_pieces', False) if not (self.matrix) else False  # random pieces
-        self.time_limit = game_data.get('time_limit')  # time limit setting
-        self.turn_rule = game_data.get('turn_rule')  # turning setting
-        self.players = min(max(game_data.get('players', 2), 1), 4)  # num of player
+        self.turn = self.team_pov  #start team
+        self.matrix = game_data.get('main_map')  #matrix
+        self.map = game_data.get('map', 'normal') if not self.matrix else None  #map by name
+        self.upgrade_rule = game_data.get('pawn_upgrade', True)  #pawn rule
+        self.more_pieces = game_data.get('more_pieces', False)  #add more special pieces
+        self.random_map = game_data.get('random_map', False) if not (self.map or self.matrix) else False  #random map
+        self.random_pieces = game_data.get('random_pieces', False) if not (self.matrix) else False  #random pieces
+        self.time_limit = game_data.get('time_limit')  #time limit setting
+        self.turn_rule = game_data.get('turn_rule')  #turning setting
+        self.players = min(max(game_data.get('players', 2), 1), 4)  #num of player
         self.history = []
         self.moved_from_check = 0
-        # STATES
         self.selected_piece = None #clicked piece
         self.all_kings = []
-        self.checking = []  # kings who is checked
+        self.checking = []#kings who is checked
         self.move_obj = None 
-        self.castling = None  # castling check
-        self.afair = None  # stupid move check
+        self.castling = None  #castling check
+        self.afair = None  #stupid move check
         
-        self.move_dots = []  # simple moveable place
-        self.kill_dots = []  # killable place & killable pieces
+        self.move_dots = []  #simple moveable place
+        self.kill_dots = []  #killable place & killable pieces
 
-        # sentinel: environment pieces
-        self.EMPTY_PIECE = Piece(self, 0, 0, -1, -1, 0)  # empty
-        self.BARRIER = Piece(self, 1, 0, -1, -1, 0)      # barrier
+        #sentinel: environment pieces 
+        self.EMPTY_PIECE = Piece(self, 0, 0, -1, -1, 0)  #empty
+        self.BARRIER = Piece(self, 1, 0, -1, -1, 0)      #bảrrier
 
         raw_matrix, self.lenght_row, self.lenght_col = get_map(self.map, self.EMPTY_PIECE)  # get root map
-        self.matrix = raw_matrix  # dict {(x,y): Piece}
+        self.matrix = raw_matrix  #dict {(x,y): Piece}
     
-    # --- upgrade processors --- #
     
-    def open_upgrade_interface(self, piece, choices):
-        """Mở giao diện upgrade cho pawn `piece` với danh sách `choices` (IDs: 2=rook, 3=knight, 4=bishop, 5=queen)."""
+    def open_upgrade_interface(self, piece, choices): #i ve not done this yet :)))
+        """open upgrade GUI"""
         self.upgrading_pawn = piece
         self.upgrade_choices = choices
         self.upgrade_ui_open = True
@@ -226,11 +210,9 @@ class ChessBoard:
         self.upgrade_ui_open = False
         self.clear_moves()    
         
-    # --- king manage ---
     def add_king(self, piece):
         self.all_kings.append(piece)
 
-    # --- check / update cell ---
     def get_piece_at(self, x, y):
         if x < 0 or y < 0 or x >= self.lenght_row or y >= self.lenght_col:
             return self.BARRIER
@@ -239,7 +221,6 @@ class ChessBoard:
     def add_piece(self, piece):
         self.matrix[(piece.col, piece.row)] = piece
 
-    # --- turn manager ---
     def next_turn(self):
         now = self.turn
         if self.map == 'normal' or self.players != 2:
@@ -255,28 +236,26 @@ class ChessBoard:
     def check_turn(self):
         return self.turn
     
-    # --- Piece datas processor --- #
     def add_upgradeables(self, px, py, pieces):
         piece = self.get_piece_at(px, py)
         piece.upgradeables = pieces
         self.matrix[(px, py)] = piece
 
         
-    # --- special algorithm ---
     def attacked_squares(self, enemy_team):
         attacked = set()
         for piece in self.matrix.values():
             if piece.team in (1, 2, 3, 4) and piece.team == enemy_team and piece.ID != 6:
-                if piece.ID == 1:  # pawn
+                if piece.ID == 1:  #pawn
                     direction = -1 if piece.team == 1 else 1
                     attacked.add((piece.col - 1, piece.row + direction))
                     attacked.add((piece.col + 1, piece.row + direction))
-                elif piece.ID == 3:  # knight
+                elif piece.ID == 3:  #knight
                     moves = chess_pieces.get_fixed_move(piece.ID, piece.team, piece.col, piece.row,
                                                         self.team_pov, self, piece.moved)
                     for mv in moves:
                         attacked.add(tuple(mv['locate']))
-                else:  # Xe, Tượng, Hậu
+                else:  #rooks, quêns, bishops
                     moves = chess_pieces.get_ray_move(piece.ID, piece.team, piece.col, piece.row,
                                                       self.team_pov, self, piece.moved)
                     for mv in moves:
@@ -290,7 +269,7 @@ class ChessBoard:
         moves = []
         if king.moved > 0:
             return moves
-        directions = [(1,0), (-1,0), (0,1), (0,-1)]  # 4 hướng cơ bản
+        directions = [(1,0), (-1,0), (0,1), (0,-1)]  #4 common direction 
         for dx, dy in directions:
             cx, cy = king.col, king.row
             while 0 <= cx+dx < self.lenght_row and 0 <= cy+dy < self.lenght_col:
@@ -299,7 +278,7 @@ class ChessBoard:
                 piece = self.get_piece_at(cx, cy)
                 if piece.team == 0:
                     continue
-                elif piece.ID == 2 and piece.team == king.team and piece.moved == 0:  # 2 = xe
+                elif piece.ID == 2 and piece.team == king.team and piece.moved == 0:  #2 -> rooks
                     path = []
                     for step in range(1, abs(cx - king.col)):
                         px = king.col + dx*step
@@ -324,7 +303,6 @@ class ChessBoard:
                 break
         return moves
 
-    # --- checkers ---
     
     def is_castling_safe(self, king, positions):
         enemy = 1 if king.team == 2 else 2
@@ -374,7 +352,6 @@ class ChessBoard:
                     return False
             return True
 
-    # --- move managers ---
     def move_piece(self, x1, y1, x2, y2, x3=None, y3=None, log_history=True, safe_move=True, change_turn=True):
         piece = self.get_piece_at(x1, y1)
         if piece.team == 0:
@@ -455,13 +432,11 @@ class ChessBoard:
                 x1, y1, x2, y2, x3, y3 = previous['locate']
                 piece = self.get_piece_at(x2, y2)
 
-                # trả quân chủ động về vị trí cũ
                 self.matrix[(x1, y1)] = piece
                 self.matrix[(x2, y2)] = Piece(self, 0, 0, x2, y2, self.team_pov)
                 piece.col, piece.row = x1, y1
                 piece.x, piece.y = board_to_world(x1, y1)
 
-                # hồi sinh quân bị ăn
                 snap = previous['piece']
                 if snap is not None:
                     revived = snap
@@ -484,7 +459,6 @@ class ChessBoard:
                 self.move_piece(kx, ky, okx, oky, safe_move=False, log_history=False)
                 undo_data(self, previous)
 
-            # cuối cùng pop history
             self.history.pop()
             self.check_if_king_checked()
         except Exception as e:
@@ -526,7 +500,7 @@ class ChessBoard:
                 if origin_piece is not None:
                     dot.add_moveable_obj(origin_piece)
                 target_piece = self.get_piece_at(kx, ky)
-                dot.add_target(target_piece)   # <--- quan trọng
+                dot.add_target(target_piece) #important here
                 kill_obj = Piece(self, 4, -1, kx, ky, self.team_pov)
                 self.kill_dots.append((dot, kill_obj))
 
@@ -541,11 +515,10 @@ class ChessBoard:
                 nx, ny = move['locate']
                 dot = Piece(self, 13, -1, nx, ny, self.team_pov)
                 dot.add_moveable_obj(origin_piece)
-                dot.is_piece_selection_dot = False   # dot trigger
+                dot.is_piece_selection_dot = False   #dot trigger
                 self.move_dots.append(dot)
 
 
-# --- render modules---
 
     def render_upgrade_ui(self, surface, cam_x, cam_y, zoom):
         if not getattr(self, "upgrade_ui_open", False):
@@ -562,7 +535,6 @@ class ChessBoard:
             dot.upgradeable_ID = choice_id
             dot.add_moveable_obj(pawn)
 
-            # set hình ảnh theo quân cờ thật
             image_path = chess_pieces.get_path(choice_id, pawn.team)
             if image_path:
                 dot.original_image = pygame.image.load(image_path).convert_alpha()
@@ -620,9 +592,7 @@ class ChessBoard:
                 
                 
         
-# ========
-#    UI
-# ========
+
 
 def draw_board(surface, cam_x, cam_y, zoom):
     colors = [(240, 217, 181), (181, 136, 99)]
@@ -639,9 +609,6 @@ def draw_board(surface, cam_x, cam_y, zoom):
             )
             pygame.draw.rect(surface, color, rect)
 
-# ================================
-#  Game loop for 1 ChessBoard
-# ================================
 
 def run_chess_game(chessboard):
     global screen, WIDTH, HEIGHT
@@ -706,11 +673,7 @@ def run_chess_game(chessboard):
         chessboard.render_upgrade_ui(screen, cam_x, cam_y, zoom)
         pygame.display.flip()
 
-# =========================
-#  MAIN: tạo NHIỀU bàn cờ được (mỗi lần gọi run_chess_game cho 1 bàn)
-# =========================
-
-os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"  # ẩn banner pygame
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "hide"  #hide banner pygame
 pygame.init()
 pygame.mixer.init()
 
@@ -722,11 +685,13 @@ if __name__ == "__main__":
     pov = 1
     game_setting = {'map': 'normal'}
 
-    # tạo 1 board
+    #1 tesst chessboard
     chessboard = ChessBoard(game_setting, pov)
 
     normal_team = [2, 3, 4, 5, 6, 4, 3, 2]
     for i in range(0, 8):
+        chessboard.add_piece(Piece(chessboard, 1, 1, i, 1, pov))
+        chessboard.add_piece(Piece(chessboard, 1, 2, i, 6, pov))
         chessboard.add_piece(Piece(chessboard, normal_team[i], 1, i, 0, pov))
         chessboard.add_piece(Piece(chessboard, normal_team[i], 2, i, 7, pov))
 #         chessboard.add_piece(Piece(chessboard, 1, 6, i, i, pov))    

@@ -3,14 +3,6 @@ from collections import defaultdict
 
 class MonteCarloTreeSearchNode:
     def __init__(self, state, team, parent=None, parent_action=None, IQ=100, n_teams=2):
-        """
-        state: trạng thái game
-        team: team ID của BOT này (1..n_teams)
-        parent: node cha
-        parent_action: nước đi từ cha -> node này
-        IQ: số simulations
-        n_teams: tổng số người chơi (2 hoặc 4)
-        """
         self.IQ = min(max(IQ, 0), 1000)
         self.state = state
         self.team = team
@@ -23,7 +15,6 @@ class MonteCarloTreeSearchNode:
         self._number_of_visits = 0
         self._results = defaultdict(int)
 
-        # Khởi tạo kết quả cho tất cả team
         for t in range(1, n_teams+1):
             self._results[t] = 0
 
@@ -33,10 +24,6 @@ class MonteCarloTreeSearchNode:
         return self.state.get_legal_actions()
 
     def winable(self):
-        """
-        Điểm W của node từ góc nhìn team BOT.
-        Ở bản đơn giản: thắng = +1, thua = -1.
-        """
         wins = self._results[self.team]
         loses = sum(v for t, v in self._results.items() if t != self.team)
         return wins - loses
@@ -70,9 +57,6 @@ class MonteCarloTreeSearchNode:
         return current_rollout_state.game_result()  # trả về team thắng
 
     def backpropagate(self, result):
-        """
-        result: team thắng (1..n_teams) hoặc 0 nếu hòa
-        """
         self._number_of_visits += 1
         if result != 0:
             self._results[result] += 1
@@ -100,7 +84,7 @@ class MonteCarloTreeSearchNode:
                 return -1000
             else:
                 return 0
-        return state.evaluate(team)  # bạn tự viết evaluate(team) trong class State
+        return state.evaluate(team)
 
     def rollout_policy(self, possible_moves):
         scores = []

@@ -49,11 +49,11 @@ def get_path(ID, team):
 def get_ray_move(ID, team, x, y, pov, chess_board, moved):
     move = []
     if ID == 2:
-        rays = ((0, 1), (1, 0), (0, -1), (-1, 0))       # rook
+        rays = ((0, 1), (1, 0), (0, -1), (-1, 0))       #rook
     elif ID == 4:
-        rays = ((-1, 1), (1, 1), (1, -1), (-1, -1))     # bishop
+        rays = ((-1, 1), (1, 1), (1, -1), (-1, -1))     #bishop
     elif ID == 5:
-        rays = ((-1, 1), (1, 1), (1, -1), (-1, -1),     # queen
+        rays = ((-1, 1), (1, 1), (1, -1), (-1, -1),     #queen
                 (0, 1), (1, 0), (0, -1), (-1, 0))
     else:
         return move
@@ -66,12 +66,10 @@ def get_ray_move(ID, team, x, y, pov, chess_board, moved):
             ny = y + dy * step
             target = chess_board.get_piece_at(nx, ny)
             
-            # --- ENEMY ---
             if target.team in (1, 2, 3, 4) and target.team != team:
                 move.append({'locate': (nx, ny, nx, ny), 'type': 'move&kill'})
-                break  # stop ray right here
+                break
             
-            # --- EMPTY ---
             if (target.ID, target.team) == (0, 0):
                 move.append({'locate': (nx, ny), 'type': 'simple_move'})
                 continue
@@ -80,7 +78,6 @@ def get_ray_move(ID, team, x, y, pov, chess_board, moved):
                 if moved == 0:
                     height_check1 = x - 8
             
-            # --- BARRIER or teammate ---
             break
 
     return move
@@ -98,7 +95,7 @@ def get_kill_in_range(chessboard, x1, y1, x2, y2):
 def get_fixed_move(ID, team, x, y, pov, chess_board, moved):
     move = []
     
-    if ID == 3:  # knight
+    if ID == 3:  #knight
         for dx, dy in [(-1, 2), (1, 2), (2, 1), (2, -1), (-1, -2), (1, -2), (-2, -1), (-2, 1)]:
             piece = chess_board.get_piece_at(x+dx, y+dy)
             if (piece.team in (1, 2, 3, 4) and piece.team != team):
@@ -107,7 +104,7 @@ def get_fixed_move(ID, team, x, y, pov, chess_board, moved):
                 move.append({'locate': (x+dx, y+dy), 'type': 'simple_move'})
                 
 
-    if ID == 6:  # King
+    if ID == 6:  #King
         for dx in [-1, 0, 1]:
             for dy in [-1, 0, 1]:
                 if dx == 0 and dy == 0:
@@ -121,33 +118,28 @@ def get_fixed_move(ID, team, x, y, pov, chess_board, moved):
                                 
 def get_pawn_move(team, x, y, pov, chess_board, moved):
     """
-    get pawn moves (4 teams).
+    get pawn moves (4 teams)
     return list of dicts:
-      - simple_move: {'locate': (nx, ny), 'type': 'simple_move'}
-      - move&kill : {'locate': (nx, ny, kx, ky), 'type': 'move&kill'}
-      - upgrade: {'locate: (nx, ny), 'type': 'upgrade'}
+        simple_move: {'locate': (nx, ny), 'type': 'simple_move'}
+        move&kill: {"locate": (nx, ny, kx, ky), 'type': 'move&kill'}
+        upgrade: {'locate: (nx, ny), 'type': 'upgrade"}
     """
 
     moves = []
 
-    # --- helpers ---
     def is_empty(px, py):
         p = chess_board.get_piece_at(px, py)
-        # empty đúng nghĩa: team=0 và ID=0 (tránh nhầm BARRIER team=0, ID=1)
         return (p.team, p.ID) == (0, 0)
     
-    # --- xác định hướng tiến & trái/phải theo pov ---
     same_group = ((pov in (1, 2) and team in (1, 2)) or
                   (pov in (3, 4) and team in (3, 4)))
 
     if same_group:
-        # đi theo trục Y
         forward = (0, 1) if team == pov else (0, -1)
         left    = (-1, 0)
         right   = (1, 0)
         
     else:
-        # đi theo trục X
         if (pov, team) in ((1, 3), (3, 2), (2, 4), (4, 1)):
             forward = (1, 0)
             left    = (0, 1)
@@ -157,53 +149,46 @@ def get_pawn_move(team, x, y, pov, chess_board, moved):
             left    = (0, -1)
             right   = (0, 1)
 
-    # chéo = tiến + trái/phải
     diag_left  = (forward[0] + left[0],  forward[1] + left[1])
     diag_right = (forward[0] + right[0], forward[1] + right[1])
 
-    # --- đi thẳng 1 ô ---
     n1 = (x + forward[0], y + forward[1])
     if is_empty(*n1):
         moves.append({'locate': n1, 'type': 'simple_move'})
 
-        # --- đi thẳng 2 ô nếu chưa di chuyển & đường thông ---
         if moved == 0:
             n2 = (x + 2 * forward[0], y + 2 * forward[1])
             if is_empty(*n2):
                 moves.append({'locate': n2, 'type': 'simple_move'})
 
-    # --- ăn chéo chuẩn ---
     for d in (diag_left, diag_right):
         cx, cy = x + d[0], y + d[1]
         target = chess_board.get_piece_at(cx, cy)
         if target.team in (1, 2, 3, 4) and target.team != team:
             moves.append({'locate': (cx, cy, cx, cy), 'type': 'move&kill'})
 
-    # --- en passant (4 đội) ---
     for side, diag in ((left, diag_left), (right, diag_right)):
-        adj  = (x + side[0], y + side[1])          # tốt đối phương đứng kề ngang
-        land = (x + diag[0],  y + diag[1])         # ô hạ cánh (chéo phía trước)
+        adj  = (x + side[0], y + side[1])   
+        land = (x + diag[0],  y + diag[1]) 
         if is_empty(*land):
             adj_piece = chess_board.get_piece_at(*adj)
             if (adj_piece.ID == 1 and
                 adj_piece.team in (1, 2, 3, 4) and adj_piece.team != team and
                 adj_piece.moved == 1 and adj_piece.s_vector in [(0, 2), (2, 0)]):
-                # locate = (đến, quân bị bắt)
                 moves.append({'locate': land + adj, 'type': 'move&kill'})
     
-    # --- ungrade check --- #
     def check_upgrade(nx, ny):
-        if forward == (0, 1) and ny == chess_board.lenght_col - 1:       # đi lên
+        if forward == (0, 1) and ny == chess_board.lenght_col - 1:       #up
             return True
-        if forward == (0, -1) and ny == 0:                               # đi xuống
+        if forward == (0, -1) and ny == 0:                               #down
             return True
-        if forward == (1, 0) and nx == chess_board.lenght_row - 1:       # đi sang phải
+        if forward == (1, 0) and nx == chess_board.lenght_row - 1:       #left
             return True
-        if forward == (-1, 0) and nx == 0:                               # đi sang trái
+        if forward == (-1, 0) and nx == 0:                               #right
             return True
         return False
 
-    # check upgrade cho n1
+    #check upgrade for n1
     if is_empty(*n1):
         if check_upgrade(*n1):
             moves.append({'locate': n1, 'type': 'upgrade'})
@@ -211,7 +196,6 @@ def get_pawn_move(team, x, y, pov, chess_board, moved):
         else:
             moves.append({'locate': n1, 'type': 'simple_move'})
 
-        # đi 2 ô nếu chưa di chuyển
         if moved == 0:
             n2 = (x + 2 * forward[0], y + 2 * forward[1])
             if is_empty(*n2):
@@ -222,7 +206,9 @@ def get_pawn_move(team, x, y, pov, chess_board, moved):
                     moves.append({'locate': n2, 'type': 'simple_move'})
 
         return moves
-  
+
+    return moves
+        
         
 def get_piece(ID, team, team_pov, chess_board):
     hearts = None

@@ -17,5 +17,5 @@ def sound_effect(ID):
     if ID in (0, 1, 2):
         ID = random.randint(1, 2)
     
-    effect = pygame.mixer.Sound(os.path.join("assets", "sounds", sounds[ID]))
+    effect = pygame.mixer.Sound(os.path.join("assets", "sounds//simple", sounds[ID]))
     effect.play()
